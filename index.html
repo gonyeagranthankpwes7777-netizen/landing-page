@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Công ty Cổ phần Winpi Holding - Xuất bản phần mềm và sản xuất sản phẩm phần mềm chất lượng cao tại Hà Nội." />
+  <title>WINPI HOLDING | Giải pháp Phần mềm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ===== Variables ===== */
+:root {
+  --bg: #06080f;
+  --bg-card: rgba(14, 18, 32, 0.7);
+  --bg-card-hover: rgba(20, 26, 48, 0.85);
+  --border: rgba(99, 130, 255, 0.12);
+  --border-hover: rgba(99, 130, 255, 0.3);
+  --text: #e8ecf4;
+  --text-muted: #8892a8;
+  --accent: #4f7cff;
+  --accent-2: #00d4aa;
+  --accent-3: #a855f7;
+  --gradient: linear-gradient(135deg, #4f7cff 0%, #00d4aa 50%, #a855f7 100%);
+  --gradient-text: linear-gradient(135deg, #6b9fff, #00e6b8, #c084fc);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+  --header-h: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button, input, textarea { font: inherit; color: inherit; border: none; outline: none; background: none; }
+.container { width: min(1140px, 92vw); margin-inline: auto; }
+.bg-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(79, 124, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 124, 255, 0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+.bg-glow { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+.bg-glow--1 { width: 600px; height: 600px; top: -200px; right: -100px; background: rgba(79, 124, 255, 0.15); }
+.bg-glow--2 { width: 500px; height: 500px; bottom: -150px; left: -100px; background: rgba(0, 212, 170, 0.1); }
+.gradient-text { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--header-h); transition: background 0.3s, box-shadow 0.3s; }
+.header.scrolled { background: rgba(6, 8, 15, 0.85); backdrop-filter: blur(20px); box-shadow: 0 1px 0 var(--border); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+.logo__icon { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: var(--gradient); border-radius: 10px; font-size: 1.1rem; font-weight: 700; color: #fff; }
+.logo__accent { color: var(--accent); }
+.nav__links { display: flex; align-items: center; gap: 32px; }
+.nav__links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+.nav__links a:hover { color: var(--text); }
+.nav__cta { padding: 8px 20px !important; background: var(--gradient) !important; color: #fff !important; border-radius: 8px; font-weight: 600 !important; }
+.nav__toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav__toggle span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--gradient); color: #fff; box-shadow: 0 4px 24px rgba(79, 124, 255, 0.35); }
+.btn--primary:hover { box-shadow: 0 8px 32px rgba(79, 124, 255, 0.5); }
+.btn--ghost { border: 1px solid var(--border-hover); color: var(--text); backdrop-filter: blur(8px); }
+.btn--ghost:hover { border-color: var(--accent); background: rgba(79, 124, 255, 0.08); }
+.btn--full { width: 100%; }
+.hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--header-h); }
+.hero__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding-block: 60px 80px; }
+.hero__badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px; background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.25); border-radius: 100px; font-size: 0.82rem; font-weight: 500; color: var(--accent-2); margin-bottom: 24px; }
+.pulse { width: 8px; height: 8px; background: var(--accent-2); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+.hero__title { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero__desc { font-size: 1.05rem; color: var(--text-muted); max-width: 480px; margin-bottom: 32px; }
+.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero__stats { display: flex; align-items: center; gap: 24px; padding: 20px 28px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(12px); width: fit-content; }
+.stat__num { display: block; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat__label { font-size: 0.78rem; color: var(--text-muted); }
+.stat__divider { width: 1px; height: 36px; background: var(--border); }
+.hero__visual { position: relative; }
+.code-window { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); backdrop-filter: blur(16px); }
+.code-window__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid var(--border); }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot--red { background: #ff5f57; }
+.dot--yellow { background: #febc2e; }
+.dot--green { background: #28c840; }
+.code-window__title { margin-left: 8px; font-size: 0.78rem; color: var(--text-muted); font-family: 'Courier New', monospace; }
+.code-window__body { padding: 24px; font-family: 'Courier New', Consolas, monospace; font-size: 0.82rem; line-height: 1.7; overflow-x: auto; }
+.code-window__body .kw { color: #c678dd; }
+.code-window__body .fn { color: #61afef; }
+.code-window__body .str { color: #98c379; }
+.code-window__body .prop { color: #e5c07b; }
+.code-window__body .num { color: #d19a66; }
+.floating-card { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); backdrop-filter: blur(12px); font-size: 0.82rem; font-weight: 500; box-shadow: var(--shadow); animation: float 6s ease-in-out infinite; }
+.floating-card svg { color: var(--accent); flex-shrink: 0; }
+.floating-card--1 { top: -20px; right: -30px; }
+.floating-card--2 { bottom: 30px; left: -40px; animation-delay: -3s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.hero__scroll { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 32px; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.hero__scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--accent), transparent); animation: scrollLine 2s ease-in-out infinite; }
+@keyframes scrollLine { 0%, 100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
+.section { position: relative; z-index: 1; padding-block: 100px; }
+.section__header { margin-bottom: 56px; }
+.section__header--center { text-align: center; }
+.section__header--center .section__subtitle { margin-inline: auto; }
+.section__tag { display: inline-block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; }
+.section__title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.section__subtitle { margin-top: 16px; color: var(--text-muted); max-width: 560px; font-size: 1.05rem; }
+.about__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.about__card { padding: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(12px); transition: border-color 0.3s, transform 0.3s, background 0.3s; }
+.about__card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); transform: translateY(-4px); }
+.about__card-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; background: rgba(79, 124, 255, 0.1); border-radius: 12px; color: var(--accent); margin-bottom: 20px; }
+.about__card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
+.about__card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+.about__card strong { color: var(--text); }
+.services { background: rgba(10, 14, 28, 0.5); }
+.services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card { position: relative; padding: 36px 28px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(12px); transition: border-color 0.3s, transform 0.3s; }
+.service-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+.service-card--featured { border-color: rgba(79, 124, 255, 0.35); background: linear-gradient(160deg, rgba(79, 124, 255, 0.08), rgba(0, 212, 170, 0.05)); }
+.service-card__badge { position: absolute; top: 16px; right: 16px; padding: 4px 12px; background: var(--gradient); border-radius: 100px; font-size: 0.72rem; font-weight: 600; color: #fff; }
+.service-card__num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 0.5; margin-bottom: 12px; }
+.service-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+.service-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+.service-card__list li { font-size: 0.85rem; color: var(--text-muted); padding: 6px 0; padding-left: 18px; position: relative; }
+.service-card__list li::before { content: ''; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; background: var(--accent-2); border-radius: 50%; transform: translateY(-50%); }
+.why-us__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.why-us__list { margin-top: 32px; }
+.why-us__list li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.why-us__list li:last-child { border-bottom: none; }
+.why-us__check { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; background: rgba(0, 212, 170, 0.12); border-radius: 8px; color: var(--accent-2); margin-top: 2px; }
+.why-us__list strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+.why-us__list p { font-size: 0.88rem; color: var(--text-muted); }
+.why-us__visual { display: flex; align-items: center; justify-content: center; }
+.orbit { position: relative; width: 320px; height: 320px; }
+.orbit__center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: var(--gradient); border-radius: 50%; font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: #fff; box-shadow: 0 0 60px rgba(79, 124, 255, 0.4); z-index: 2; }
+.orbit__ring { position: absolute; top: 50%; left: 50%; border: 1px solid var(--border); border-radius: 50%; transform: translate(-50%, -50%); }
+.orbit__ring--1 { width: 160px; height: 160px; animation: spin 12s linear infinite; }
+.orbit__ring--2 { width: 230px; height: 230px; animation: spin 18s linear infinite reverse; }
+.orbit__ring--3 { width: 300px; height: 300px; animation: spin 25s linear infinite; }
+.orbit__dot { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 12px var(--accent); }
+.orbit__ring--2 .orbit__dot { background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
+.orbit__ring--3 .orbit__dot { background: var(--accent-3); box-shadow: 0 0 12px var(--accent-3); }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.contact__wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; background: var(--bg-card); border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); backdrop-filter: blur(16px); }
+.contact__desc { color: var(--text-muted); margin-top: 16px; margin-bottom: 32px; font-size: 0.95rem; }
+.contact__items { display: flex; flex-direction: column; gap: 16px; }
+.contact__item { display: flex; gap: 16px; padding: 16px; border-radius: var(--radius-sm); border: 1px solid transparent; transition: border-color 0.2s, background 0.2s; }
+a.contact__item:hover { border-color: var(--border-hover); background: rgba(79, 124, 255, 0.05); }
+.contact__icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex-shrink: 0; background: rgba(79, 124, 255, 0.1); border-radius: 12px; color: var(--accent); }
+.contact__label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+.contact__value { font-size: 0.92rem; font-weight: 500; word-break: break-word; }
+.contact__form { display: flex; flex-direction: column; gap: 18px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+.form-group input, .form-group textarea { padding: 12px 16px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: border-color 0.2s; resize: vertical; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(136, 146, 168, 0.5); }
+.form-note { text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.footer { position: relative; z-index: 1; padding: 40px 0; border-top: 1px solid var(--border); }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.footer__tagline { margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); }
+.footer__legal { text-align: right; font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; }
+.footer__legal strong { color: var(--text); }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 960px) {
+  .hero__inner, .why-us__inner, .contact__wrapper { grid-template-columns: 1fr; }
+  .hero__visual { order: -1; max-width: 500px; margin-inline: auto; }
+  .about__grid, .services__grid { grid-template-columns: 1fr; }
+  .why-us__visual { margin-top: 20px; }
+  .orbit { width: 260px; height: 260px; }
+  .orbit__ring--3 { width: 240px; height: 240px; }
+  .floating-card--1 { right: 0; }
+  .floating-card--2 { left: 0; }
+}
+@media (max-width: 640px) {
+  .nav__toggle { display: flex; }
+  .nav__links { position: fixed; top: var(--header-h); left: 0; right: 0; flex-direction: column; padding: 24px; gap: 16px; background: rgba(6, 8, 15, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transform: translateY(-120%); opacity: 0; transition: transform 0.3s, opacity 0.3s; pointer-events: none; }
+  .nav__links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav__toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav__toggle.active span:nth-child(2) { opacity: 0; }
+  .nav__toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  .hero__stats { flex-direction: column; width: 100%; gap: 16px; }
+  .stat__divider { width: 60px; height: 1px; }
+  .contact__wrapper { padding: 28px 20px; }
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__legal { text-align: center; }
+  .section { padding-block: 72px; }
+}
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="logo">
+        <span class="logo__icon">W</span>
+        <span class="logo__text">WINPI<span class="logo__accent">HOLDING</span></span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about">Giới thiệu</a></li>
+        <li><a href="#services">Dịch vụ</a></li>
+        <li><a href="#why-us">Ưu điểm</a></li>
+        <li><a href="#contact" class="nav__cta">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__badge">
+            <span class="pulse"></span>
+            Đang hoạt động từ 2019
+          </div>
+          <h1 class="hero__title">
+            Kiến tạo
+            <span class="gradient-text">phần mềm</span>
+            cho tương lai số
+          </h1>
+          <p class="hero__desc">
+            Công ty Cổ phần Winpi Holding chuyên xuất bản phần mềm và sản xuất sản phẩm phần mềm — đồng hành cùng doanh nghiệp trên hành trình chuyển đổi số.
+          </p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">Liên hệ ngay</a>
+            <a href="#services" class="btn btn--ghost">Khám phá dịch vụ</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__num">2019</span>
+              <span class="stat__label">Thành lập</span>
+            </div>
+            <div class="stat__divider"></div>
+            <div class="stat">
+              <span class="stat__num">1B+</span>
+              <span class="stat__label">Vốn điều lệ (VND)</span>
+            </div>
+            <div class="stat__divider"></div>
+            <div class="stat">
+              <span class="stat__num">100%</span>
+              <span class="stat__label">Cam kết chất lượng</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="code-window">
+            <div class="code-window__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="code-window__title">winpi-core.ts</span>
+            </div>
+            <pre class="code-window__body"><code><span class="kw">export</span> <span class="kw">const</span> <span class="fn">winpi</span> = {
+  <span class="prop">name</span>: <span class="str">"WINPI HOLDING"</span>,
+  <span class="prop">mission</span>: <span class="str">"Innovate Software"</span>,
+  <span class="prop">build</span>: <span class="fn">async</span> (idea) => {
+    <span class="kw">return</span> <span class="fn">deliver</span>({
+      <span class="prop">quality</span>: <span class="num">100</span>,
+      <span class="prop">scale</span>: <span class="str">"enterprise"</span>
+    });
+  }
+};</code></pre>
+          </div>
+          <div class="floating-card floating-card--1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Phần mềm doanh nghiệp</span>
+          </div>
+          <div class="floating-card floating-card--2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Phát triển tùy chỉnh</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll">
+        <span>Cuộn xuống</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Về chúng tôi</span>
+          <h2 class="section__title">HOLDING WINPI <span class="gradient-text">JOINT STOCK COMPANY</span></h2>
+        </div>
+        <div class="about__grid">
+          <div class="about__card reveal">
+            <div class="about__card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+            </div>
+            <h3>Doanh nghiệp uy tín</h3>
+            <p>Công ty Cổ phần Winpi Holding được thành lập ngày 24/10/2019, hoạt động hợp pháp tại Hà Nội với mã số doanh nghiệp <strong>0108958454</strong>.</p>
+          </div>
+          <div class="about__card reveal">
+            <div class="about__card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Lĩnh vực hoạt động</h3>
+            <p>Chuyên <strong>xuất bản phần mềm</strong> và <strong>sản xuất sản phẩm phần mềm</strong> — từ ứng dụng doanh nghiệp đến giải pháp công nghệ tích hợp.</p>
+          </div>
+          <div class="about__card reveal">
+            <div class="about__card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Đại diện pháp luật</h3>
+            <p><strong>Nguyễn Quốc Vương</strong> — Chủ tịch Hội đồng Quản trị, dẫn dắt đội ngũ với tầm nhìn phát triển bền vững trong ngành công nghệ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__tag">Dịch vụ</span>
+          <h2 class="section__title">Giải pháp <span class="gradient-text">công nghệ</span> toàn diện</h2>
+          <p class="section__subtitle">Chúng tôi cung cấp dịch vụ phần mềm chuyên nghiệp, đáp ứng mọi quy mô doanh nghiệp.</p>
+        </div>
+        <div class="services__grid">
+          <article class="service-card reveal">
+            <div class="service-card__num">01</div>
+            <h3>Xuất bản phần mềm</h3>
+            <p>Phát hành và phân phối sản phẩm phần mềm thương mại, đảm bảo tiêu chuẩn chất lượng quốc tế.</p>
+            <ul class="service-card__list">
+              <li>Quản lý vòng đời sản phẩm</li>
+              <li>Bản quyền & bảo mật</li>
+              <li>Cập nhật liên tục</li>
+            </ul>
+          </article>
+          <article class="service-card service-card--featured reveal">
+            <div class="service-card__badge">Nổi bật</div>
+            <div class="service-card__num">02</div>
+            <h3>Sản xuất phần mềm</h3>
+            <p>Thiết kế và phát triển sản phẩm phần mềm tùy chỉnh theo nhu cầu riêng của từng khách hàng.</p>
+            <ul class="service-card__list">
+              <li>Ứng dụng web & mobile</li>
+              <li>Hệ thống quản trị ERP/CRM</li>
+              <li>Tích hợp API & Cloud</li>
+            </ul>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__num">03</div>
+            <h3>Tư vấn chuyển đổi số</h3>
+            <p>Đồng hành cùng doanh nghiệp trong quá trình số hóa quy trình và nâng cao hiệu quả vận hành.</p>
+            <ul class="service-card__list">
+              <li>Đánh giá hiện trạng CNTT</li>
+              <li>Lộ trình chuyển đổi</li>
+              <li>Đào tạo & hỗ trợ</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-us" id="why-us">
+      <div class="container">
+        <div class="why-us__inner">
+          <div class="why-us__content reveal">
+            <span class="section__tag">Tại sao chọn WINPI</span>
+            <h2 class="section__title">Đối tác công nghệ <span class="gradient-text">đáng tin cậy</span></h2>
+            <ul class="why-us__list">
+              <li>
+                <span class="why-us__check">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <strong>Kinh nghiệm thực chiến</strong>
+                  <p>Hơn 5 năm hoạt động trong lĩnh vực phần mềm tại thị trường Việt Nam.</p>
+                </div>
+              </li>
+              <li>
+                <span class="why-us__check">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <strong>Đội ngũ chuyên môn cao</strong>
+                  <p>Kỹ sư phần mềm giàu kinh nghiệm, am hiểu công nghệ hiện đại.</p>
+                </div>
+              </li>
+              <li>
+                <span class="why-us__check">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <strong>Cam kết bảo mật</strong>
+                  <p>Tuân thủ nghiêm ngặt các tiêu chuẩn bảo mật thông tin và dữ liệu.</p>
+                </div>
+              </li>
+              <li>
+                <span class="why-us__check">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <strong>Hỗ trợ 24/7</strong>
+                  <p>Luôn sẵn sàng hỗ trợ khách hàng trong suốt quá trình triển khai và vận hành.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="why-us__visual reveal">
+            <div class="orbit">
+              <div class="orbit__center">
+                <span>W</span>
+              </div>
+              <div class="orbit__ring orbit__ring--1">
+                <div class="orbit__dot"></div>
+              </div>
+              <div class="orbit__ring orbit__ring--2">
+                <div class="orbit__dot"></div>
+              </div>
+              <div class="orbit__ring orbit__ring--3">
+                <div class="orbit__dot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact__wrapper reveal">
+          <div class="contact__info">
+            <span class="section__tag">Liên hệ</span>
+            <h2 class="section__title">Sẵn sàng <span class="gradient-text">hợp tác</span> cùng bạn</h2>
+            <p class="contact__desc">Hãy liên hệ với chúng tôi để được tư vấn giải pháp phần mềm phù hợp nhất cho doanh nghiệp của bạn.</p>
+            <div class="contact__items">
+              <a href="mailto:gonyeagranthankpwes7777@gmail.com" class="contact__item">
+                <div class="contact__icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <span class="contact__label">Email doanh nghiệp</span>
+                  <span class="contact__value">gonyeagranthankpwes7777@gmail.com</span>
+                </div>
+              </a>
+              <a href="tel:+84566967580" class="contact__item">
+                <div class="contact__icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <span class="contact__label">Điện thoại</span>
+                  <span class="contact__value">+84566967580</span>
+                </div>
+              </a>
+              <div class="contact__item">
+                <div class="contact__icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <span class="contact__label">Trụ sở chính</span>
+                  <span class="contact__value">Số 19 Ngõ 03 Trần Khát Chân, Phường Thanh Lương, Quận Hai Bà Trưng, Hà Nội</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form class="contact__form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Họ và tên</label>
+              <input type="text" id="name" name="name" placeholder="Nguyễn Văn A" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email của bạn</label>
+              <input type="email" id="email" name="email" placeholder="email@congty.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Nội dung</label>
+              <textarea id="message" name="message" rows="4" placeholder="Mô tả nhu cầu của bạn..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">Gửi tin nhắn</button>
+            <p class="form-note">Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo">
+          <span class="logo__icon">W</span>
+          <span class="logo__text">WINPI<span class="logo__accent">HOLDING</span></span>
+        </a>
+        <p class="footer__tagline">HOLDING WINPI JOINT STOCK COMPANY</p>
+      </div>
+      <div class="footer__legal">
+        <p>MST: <strong>0108958454</strong></p>
+        <p>Thành lập: 24/10/2019</p>
+        <p>&copy; 2026 WINPI HOLDING. Bảo lưu mọi quyền.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('active', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent(`Liên hệ từ ${name}`);
+      const body = encodeURIComponent(`Họ tên: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:gonyeagranthankpwes7777@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
